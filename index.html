@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ㄌㄌAOE天梯Rank</title>
+<meta name="description" content="四位 AoE2 玩家的 RM 天梯 Elo、排名、勝率、近五場與常用文明">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Noto+Serif+TC:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="container">
+  <header class="topbar panel">
+    <div class="topbarMain">
+      <div class="titleBlock">
+        <span class="titleIcon" aria-hidden="true">⚔</span>
+        <div>
+          <h1>ㄌㄌAOE天梯Rank</h1>
+          <p class="subtitle" id="dataTime">尚未更新</p>
+        </div>
+      </div>
+      <button id="refreshBtn" type="button">⟳ 更新</button>
+    </div>
+    <p id="statusLine" class="status" role="status">尚未更新</p>
+  </header>
+
+  <div class="modeToggle" role="tablist" aria-label="模式切換">
+    <button id="modeSolo" type="button" role="tab" aria-selected="false">RM 1v1</button>
+    <button id="modeTeam" type="button" role="tab" aria-selected="true" class="active">RM Team</button>
+  </div>
+
+  <main id="content">
+    <p class="loading" id="loadingLine">正在展開戰報卷軸…</p>
+    <section class="tiles" id="tiles" aria-label="四位玩家"></section>
+    <p class="scrollHint" id="scrollHint" hidden>往下捲動看 Elo 排行、快速分析與常用文明 ↓</p>
+
+    <section class="panel" id="rankingPanel" hidden>
+      <div class="panelHead">
+        <h2>⚔ Elo 戰力排行</h2>
+        <span class="panelNote">金色刻記＝歷史最高 · 刻度自 800 起</span>
+      </div>
+      <ol id="ranking" class="ranking"></ol>
+    </section>
+
+    <section class="quickGrid" id="quickGrid" aria-label="快速分析" hidden></section>
+
+    <section class="detailGrid" id="detailGrid" aria-label="玩家詳細資料" hidden></section>
+
+    <section class="panel" id="overviewPanel" hidden>
+      <h2>🏰 四人總覽</h2>
+      <div class="tableWrap">
+        <table class="overview">
+          <thead>
+            <tr>
+              <th>玩家</th><th>RM 1v1</th><th>RM Team</th>
+              <th class="hideMobile">RM 總場次</th><th>最常用文明</th>
+            </tr>
+          </thead>
+          <tbody id="overviewBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <p class="footnote" id="footnote" hidden>Elo、排名、勝率與近 5 場來自遊戲官方天梯 API（RM Team 近 5 場含 2v2、3v3、4v4；近 5 場由左至右為最舊到最新），開啟頁面或按「更新」即抓最新。「最常用文明」為全模式第一名（AoE2 Insights 個人頁 Popular Civilizations，2026-12-24 統計）；詳細區的文明依所選模式顯示 Stats 頁「Win rates by civilization」的已知勝負場次與勝場，兩者涵蓋範圍不同、數字不會完全對齊，更新天梯時保留上次的文明統計。點詳細資料裡的「個人頁」可看 AoE2 Insights 完整紀錄。</p>
+  </main>
+</div>
+
+<script src="/app.js" defer></script>
+</body>
+</html>

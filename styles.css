@@ -1,0 +1,113 @@
+:root{--bg:#14100b;--text:#f3e5c3;--muted:#c0a173;--border:#6e5226;--gold:#d9a441}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(120% 90% at 50% 0%,#2a2013 0%,var(--bg) 60%);color:var(--text);font-family:"Noto Serif TC","Songti TC",serif;min-height:100vh}
+.container{max-width:64rem;margin:0 auto;padding:14px 10px 40px}
+.panel{background:linear-gradient(180deg,#2c2114,#221a11);border:2px solid var(--border);border-radius:6px;padding:14px 16px;margin-top:16px}
+.panel h2{margin:0;color:var(--gold);font-size:1.15rem}
+.panelHead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.panelNote{color:var(--muted);font-size:.8rem}
+.topbar{margin-top:0}
+.topbarMain{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.titleBlock{display:flex;align-items:center;gap:12px;min-width:0}
+.titleIcon{font-size:1.9rem;color:var(--gold)}
+.topbar h1{margin:0;font-size:1.5rem;color:var(--gold);letter-spacing:.04em}
+.subtitle{margin:3px 0 0;color:var(--muted);font-size:.88rem}
+#refreshBtn{flex:none;background:linear-gradient(180deg,#e8bc62,var(--gold));color:#241a0e;font-weight:700;border:1px solid var(--gold);border-radius:6px;padding:8px 18px;font-size:.95rem;cursor:pointer;font-family:inherit}
+#refreshBtn:disabled{opacity:.55;cursor:wait}
+.status{min-height:1.2em;margin:8px 0 0;font-size:.85rem;color:var(--muted)}
+.status.error{color:#e08a84}
+.modeToggle{display:flex;margin-top:14px;border:2px solid var(--border);border-radius:6px;overflow:hidden}
+.modeToggle button{flex:1;background:#221a11;color:var(--muted);border:0;padding:10px 0;font-size:1.05rem;cursor:pointer;font-family:inherit}
+.modeToggle button.active{background:linear-gradient(180deg,#e8bc62,var(--gold));color:#241a0e;font-weight:900}
+.loading{text-align:center;color:var(--muted);padding:40px 0;font-size:1.05rem}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+@media(min-width:1024px){.tiles{grid-template-columns:repeat(4,1fr)}}
+.tile{position:relative;border:2px solid var(--accent,var(--border));border-radius:6px;overflow:hidden;background:linear-gradient(180deg,#2c2114,#221a11);box-shadow:0 4px 14px rgba(0,0,0,.5)}
+.tile .imgWrap{position:relative}
+.tile img.unit{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.tile .imgShade{position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.78) 100%)}
+.tile .number{position:absolute;top:8px;left:8px;z-index:2;background:var(--accent);color:#14100b;border-radius:4px;padding:2px 8px;font-weight:900;font-family:"Cinzel","Noto Serif TC",serif}
+.tile .imgName{position:absolute;left:10px;bottom:8px;z-index:2;display:flex;align-items:center;gap:7px;color:#fff;font-weight:900;font-size:1.08rem;text-shadow:0 1px 4px rgba(0,0,0,.9)}
+.swatch{width:12px;height:12px;border-radius:2px;flex:none;display:inline-block}
+.tile .body{padding:10px 12px 12px}
+.eloRow{display:flex;justify-content:space-between;align-items:flex-end;gap:8px}
+.modeLabel{color:var(--muted);font-size:.78rem}
+.tile .elo{font-size:1.9rem;font-weight:900;line-height:1.1;color:var(--accent);font-family:"Cinzel","Noto Serif TC",serif}
+.otherElo{text-align:right}
+.otherElo .val{font-size:1.15rem;font-weight:700;color:var(--text);font-family:"Cinzel","Noto Serif TC",serif}
+.tile .sub{color:var(--muted);font-size:.85rem;margin-top:4px}
+.winBar{height:6px;background:#3a2d1a;border-radius:3px;margin-top:8px;overflow:hidden}
+.winBar>div{height:100%;background:var(--accent)}
+.tileFoot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px}
+.recent{display:flex;gap:5px;align-items:center}
+.recent span{width:24px;height:24px;display:grid;place-items:center;border-radius:50%;font-size:.78rem;font-weight:900;color:#101408;font-family:"Cinzel","Noto Serif TC",serif}
+.recent .W{background:#57b368}
+.recent .L{background:#c0504a;color:#fff}
+.recentNone{color:var(--muted);font-size:.85rem}
+.peakText{color:var(--muted);font-size:.85rem;white-space:nowrap}
+.scrollHint{text-align:center;color:var(--muted);margin:16px 0 0;font-size:.9rem}
+.ranking{margin:12px 0 0;padding:0;list-style:none}
+.ranking li{padding:10px 2px;border-bottom:1px solid #3a2d1a}
+.ranking li:last-child{border-bottom:0}
+.rankHead{display:flex;align-items:center;gap:10px}
+.rankBadge{background:var(--accent);color:#14100b;font-weight:900;border-radius:4px;padding:2px 8px;font-family:"Cinzel","Noto Serif TC",serif}
+.rankName{font-weight:900;font-size:1.05rem;display:flex;align-items:center;gap:7px}
+.rankUnit{color:var(--muted);font-size:.82rem}
+.rankElo{margin-left:auto;font-size:1.45rem;font-weight:900;color:var(--accent);font-family:"Cinzel","Noto Serif TC",serif}
+.rankElo.none{font-size:1rem;color:var(--muted);font-family:"Noto Serif TC",serif}
+.rankBarWrap{position:relative;height:10px;background:#3a2d1a;border-radius:5px;margin-top:8px}
+.rankBar{height:100%;border-radius:5px;background:linear-gradient(90deg,var(--accent-dim,var(--accent)),var(--accent))}
+.peakMark{position:absolute;top:-2px;width:3px;height:14px;background:var(--gold);border-radius:2px}
+.rankFoot{text-align:right;color:var(--muted);font-size:.8rem;margin-top:5px}
+.quickGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+@media(min-width:1024px){.quickGrid{grid-template-columns:repeat(4,1fr)}}
+.quickCard{background:linear-gradient(180deg,#2c2114,#221a11);border:2px solid var(--border);border-radius:6px;padding:12px 14px}
+.quickLabel{color:var(--muted);font-size:.82rem}
+.quickName{font-weight:900;font-size:1.12rem;margin-top:4px}
+.quickDetail{color:var(--muted);font-size:.9rem;margin-top:3px;font-family:"Cinzel","Noto Serif TC",serif}
+.detailGrid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:16px}
+@media(min-width:768px){.detailGrid{grid-template-columns:1fr 1fr}}
+.detail{background:linear-gradient(180deg,#2c2114,#221a11);border:2px solid var(--accent,var(--border));border-radius:6px;padding:14px 16px}
+.detailHead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.detailName{font-weight:900;font-size:1.15rem;color:var(--accent)}
+.detailUnit{color:var(--muted);font-size:.85rem;margin-top:2px}
+.profileLink{color:var(--gold);text-decoration:none;font-size:.9rem;white-space:nowrap}
+.detailMeta{color:var(--muted);font-size:.85rem;line-height:1.65;margin-top:8px}
+.detail hr{border:0;border-top:1px solid #3a2d1a;margin:12px 0}
+.civTitle{color:var(--gold);font-weight:700;font-size:.92rem;margin-bottom:8px}
+.civRow{display:flex;align-items:center;gap:10px;padding:4px 0}
+.civName{width:104px;flex:none}
+.civName .zh{font-weight:900}
+.civName .en{display:block;font-size:11px;color:var(--muted);font-family:"Cinzel","Noto Serif TC",serif}
+.civBarWrap{flex:1;height:10px;background:#3a2d1a;border-radius:5px;overflow:hidden}
+.civBar{height:100%;background:var(--accent)}
+.civStat{flex:none;color:var(--muted);font-size:.85rem;white-space:nowrap}
+.tableWrap{overflow-x:auto;margin-top:10px}
+table.overview{width:100%;border-collapse:collapse;font-size:.98rem}
+table.overview th,table.overview td{padding:9px 8px;text-align:left;border-bottom:1px solid #3a2d1a;white-space:nowrap}
+table.overview th{color:var(--muted);font-size:.85rem}
+table.overview .who{display:flex;align-items:center;gap:8px;font-weight:900}
+table.overview .unitSmall{color:var(--muted);font-size:.8rem;font-weight:500}
+table.overview td.eloCell{font-family:"Cinzel","Noto Serif TC",serif;font-weight:700}
+@media(max-width:640px){.hideMobile{display:none}}
+.footnote{color:var(--muted);font-size:.82rem;line-height:1.7;margin-top:16px}
+@media(max-width:640px){
+  .container{padding:10px 8px 32px}
+  .panel{padding:12px 10px}
+  .topbar h1{font-size:1.12rem;white-space:nowrap;letter-spacing:0}
+  .titleIcon{font-size:1.3rem}
+  .titleBlock{gap:8px}
+  .subtitle{font-size:.72rem;white-space:nowrap}
+  #refreshBtn{padding:7px 12px;font-size:.88rem}
+  .status{font-size:.78rem}
+  .tiles{gap:8px}
+  .tile .body{padding:8px 8px 10px}
+  .tile .elo{font-size:1.55rem}
+  .otherElo .val{font-size:1rem}
+  .tile .sub{font-size:.76rem;white-space:nowrap}
+  .tileFoot{gap:4px}
+  .recent{gap:3px}
+  .recent span{width:18px;height:18px;font-size:.66rem}
+  .peakText{font-size:.76rem}
+  .tile .imgName{font-size:.95rem}
+}
